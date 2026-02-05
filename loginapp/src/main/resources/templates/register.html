@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Register</title>
+    <style>
+        * { box-sizing: border-box; }
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        .login-box {
+            width: 320px;
+            padding: 24px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .login-box input,
+        .login-box button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        .login-box input {
+            border: 1px solid #ccc;
+        }
+        .login-box button {
+            border: 0;
+            background: #ACAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+        .login-link {
+            font-size: 14px;
+        }
+        .login-link a {
+            color: #ACAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Register</h2>
+        <form method="post" th:action="@{/register}">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required>
+            <button type="submit">Daftar</button>
+        </form>
+    <p>
+        Sudah punya akun?
+        <a th:href="@{/login}">Login</a>
+         <a th:href="@{/yahoo}">Yahoo</a>
+    </p>
+    </div>
+</body>
+</html>

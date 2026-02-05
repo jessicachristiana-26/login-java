@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Buat Akun Yahoo</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f6fa;
+        font-size: 13px;
+        color: #000;
+    }
+
+    .container {
+        width: 760px;
+        margin: 30px auto;
+        background: #ffffff;
+        padding: 20px;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .header img {
+        width: 120px;
+    }
+
+    .header-text {
+        font-size: 16px;
+        font-weight: bold;
+        color: #6b00b6; 
+    }
+
+
+    .section-title {
+        color: #0047ab; 
+        font-weight: bold;
+        margin-bottom: 6px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 6px;
+        vertical-align: middle;
+    }
+
+    td.label {
+        width: 160px;
+        font-weight: bold;
+        text-align: right;
+        color: #333;
+    }
+
+    input, select {
+        font-size: 13px;
+        padding: 4px;
+        border: 1px solid #999;
+        background: #fff;
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: #6b00b6;
+        background: #faf7ff;
+    }
+
+    .name input {
+        width: 140px;
+    }
+
+    .date input {
+        width: 60px;
+    }
+
+    .date select {
+        width: 120px;
+    }
+
+    .email input {
+        width: 180px;
+    }
+
+    .email select {
+        width: 120px;
+    }
+
+    .check-btn {
+        padding: 4px 10px;
+        font-size: 12px;
+        background: #e6e9f0;
+        border: 1px solid #999;
+        cursor: pointer;
+    }
+
+    .check-btn:hover {
+        background: #dcdfe8;
+    }
+
+    .strength-box {
+        display: inline-block;
+        width: 18px;
+        height: 6px;
+        border: 1px solid #666;
+        margin-right: 2px;
+        background: #e0e0e0;
+    }
+
+    .submit {
+        margin-top: 15px;
+        padding: 6px 18px;
+        font-size: 13px;
+        background: #6b00b6;
+        color: #fff;
+        border: 1px solid #4f0086;
+        cursor: pointer;
+    }
+
+    .submit:hover {
+        background: #5a009c;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img src="https://cdn.pixabay.com/photo/2013/01/29/22/53/yahoo-76684_1280.png">
+        <div class="header-text">
+            Account Yahoo!
+        </div>
+    </div>
+    <hr>
+    <form>
+        <table>
+            <tr>
+                <td class="label">Nama Saya</td>
+                <td class="name">
+                    <input type="text" placeholder="Nama Depan">
+                    <input type="text" placeholder="Nama Belakang">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Jenis Kelamin</td>
+                <td>
+                    <select>
+                        <option>- Pilih Satu -</option>
+                        <option>Laki-laki</option>
+                        <option>Perempuan</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Tanggal Lahir</td>
+                <td class="date">
+                    <input type="number" placeholder="Tanggal">
+                    <select>
+                        <option>- Pilih Bulan -</option>
+                        <option>Januari</option>
+                        <option>Februari</option>
+                        <option>Maret</option>
+                        <option>April</option>
+                        <option>Mei</option>
+                        <option>Juni</option>
+                        <option>Juli</option>
+                        <option>Agustus</option>
+                        <option>September</option>
+                        <option>Oktober</option>
+                        <option>November</option>
+                        <option>Desember</option>
+                    </select>
+                    <input type="number" placeholder="Tahun">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Saya tinggal di</td>
+                <td>
+                    <select>
+                        <option>Indonesia</option>
+                        <option>Malaysia</option>
+                        <option>Singapura</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <div class="section-title">Pilih ID dan kata sandi</div>
+
+        <table>
+            <tr>
+                <td class="label">ID Yahoo! dan Email</td>
+                <td class="email">
+                    <input type="text"> @
+                    <select>
+                        <option>yahoo.co.id</option>
+                        <option>yahoo.com</option>
+                    </select>
+                    <button type="button" class="check-btn">Periksa</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Kata Sandi</td>
+                <td>
+                    <input type="password">
+                    &nbsp; <span style="color:#555">Kekuatan Kata Sandi</span>
+                    <span class="strength-box"></span>
+                    <span class="strength-box"></span>
+                    <span class="strength-box"></span>
+                    <span class="strength-box"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Ketik ulang Kata Sandi</td>
+                <td>
+                    <input type="password">
+                </td>
+            </tr>
+        </table>
+
+        <button type="submit" class="submit">Lanjutkan</button>
+
+    </form>
+  <p>
+        Kembali?
+        <a th:href="@{/login}">Login</a>
+         <a th:href="@{/register}">Register</a>
+    </p>
+</div>
+
+</body>
+</html>
